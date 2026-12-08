@@ -190,36 +190,15 @@ jobs:
       - name: cargo check
         run: cargo check --locked --workspace --all-features --lib --bins
 
-  minimal-crates:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
-        with:
-          toolchain: nightly
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: cargo check
-        run: |
-          rm -f Cargo.lock
-          cargo +nightly check -Z minimal-versions -Z min-publish-age \
-            --config 'registry.global-min-publish-age="3 days"' \
-            -p irpc -p irpc-derive --all-features --lib --bins
+  min-crates:
+    name: Min Crates
+    uses: "n0-computer/workflows/.github/workflows/minimal-crates.yaml@v2"
+    with:
+      crate-selection: "-p irpc -p irpc-derive --all-features --lib --bins"
 
-  cargo-deny:
-    timeout-minutes: 30
+  cargo_deny:
     name: cargo deny
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
-        with:
-          arguments: --workspace --all-features
-          command: check
-          command-arguments: "-Dwarnings"
+    uses: "n0-computer/workflows/.github/workflows/cargo-deny.yaml@v2"
 
   check_semver:
     runs-on: ubuntu-latest
