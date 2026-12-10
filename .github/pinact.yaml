@@ -7,7 +7,6 @@ min_age:
 rules:
   - ignore: true
     conditions:
-      # n0 actions and workflows are ref-pinned, see .github/zizmor.yaml.
       - expr: |
           ActionRepoOwner == "n0-computer"
   - ignore: true
