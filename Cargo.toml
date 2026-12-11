@@ -171,8 +171,8 @@ tracing = { version = "0.1.41", default-features = false }
 n0-future = { version = "0.3", default-features = false }
 n0-error = { version = "1.0.3" }
 tracing-subscriber = { version = "0.3.23" }
-iroh = { version = "1", default-features = false }
-noq = { version = "1", default-features = false }
+iroh = { version = "1.7", default-features = false }
+noq = { version = "1.7", default-features = false }
 futures-util = { version = "0.3", features = ["sink"] }
 
 [package.metadata.cargo_check_external_types]
