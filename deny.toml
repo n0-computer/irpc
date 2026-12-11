@@ -1,7 +1,6 @@
 [advisories]
 yanked = "deny"
 ignore = [
-    "RUSTSEC-2024-0436", # unmaintained: netwatch -> netlink-packet-core -> paste
     "RUSTSEC-2026-0543", # unmaintained: chrono, via netwatch, wmi
 ]
 
@@ -22,7 +21,6 @@ allow = [
     "CDLA-Permissive-2.0",
     "ISC",
     "MIT",
-    "MPL-2.0",
     "Unicode-3.0",
     "Unlicense",
     "Zlib",
