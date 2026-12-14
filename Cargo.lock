@@ -1519,6 +1519,7 @@ dependencies = [
  "num-traits",
  "portable-atomic",
  "postcard",
+ "postcard-derive",
  "rand 0.10.3",
  "rcgen",
  "rustls",

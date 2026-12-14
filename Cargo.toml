@@ -60,6 +60,8 @@ tracing-subscriber = { workspace = true, features = ["fmt"] }
 lazy_static = { version = "1.4" }
 # pin num-traits minimum for -Z minimal-versions compatibility (prefix-trie via hickory-proto needs the u128 impls)
 num-traits = { version = "0.2.14" }
+# pin postcard-derive minimum for -Z minimal-versions compatibility (versions before 0.2.1 need a newer syn 1 than they declare)
+postcard-derive = { version = "0.2.1" }
 # just convenient for the enum definitions, in the manual example
 derive_more = { version = "2", features = ["from"] }
 # we need full for example main etc.
@@ -165,7 +167,7 @@ unexpected_cfgs = { level = "warn", check-cfg = ["cfg(irpc_docsrs)"] }
 [workspace.dependencies]
 anyhow = { version = "1" }
 tokio = { version = "1.44", default-features = false }
-postcard = { version = "1.1.1", default-features = false }
+postcard = { version = "1.1.2", default-features = false }
 serde = { version = "1", default-features = false, features = ["derive"] }
 tracing = { version = "0.1.41", default-features = false }
 n0-future = { version = "0.3", default-features = false }
